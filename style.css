@@ -1,0 +1,277 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0a0a0a;
+    color: white;
+}
+
+/* GLOBAL */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    flex-wrap: wrap;
+}
+
+.logo {
+    width: 100px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+nav a {
+    color: white;
+    margin: 5px 10px;
+    text-decoration: none;
+    position: relative;
+    font-size: 14px;
+}
+
+nav a::after {
+    content: "";
+    width: 0;
+    height: 2px;
+    background: #ff1e1e;
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    background: url('assets/cover.png') center/cover no-repeat;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 20px 80px;
+}
+
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0.9));
+}
+
+.hero-content {
+    position: relative;
+    text-align: center;
+    animation: fadeUp 1.5s ease;
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    line-height: 1.4;
+}
+
+.hero p {
+    margin-bottom: 25px;
+    opacity: 0.8;
+    font-size: 14px;
+}
+
+/* BUTTON */
+.btn {
+    background: linear-gradient(45deg, #ff1e1e, #800000);
+    padding: 10px 20px;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(255,0,0,0.4);
+    font-size: 14px;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(255,0,0,0.8);
+}
+
+/* SERVICES */
+.services {
+    padding: 70px 15px;
+    text-align: center;
+}
+
+.cards {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 300px;
+    transition: 0.4s;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border: 1px solid #ff1e1e;
+    box-shadow: 0 0 20px rgba(255,0,0,0.3);
+}
+
+/* ABOUT */
+.about {
+    padding: 70px 15px;
+    text-align: center;
+    max-width: 800px;
+    margin: auto;
+}
+
+/* CTA */
+.cta {
+    background: linear-gradient(45deg, #ff1e1e, #800000);
+    padding: 60px 15px;
+    text-align: center;
+}
+
+.cta h2 {
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+/* CONTACT */
+.contact {
+    padding: 60px 15px;
+    text-align: center;
+}
+
+.links a {
+    display: inline-block;
+    margin: 8px;
+    color: #ff1e1e;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.links a:hover {
+    color: white;
+}
+
+/* FOOTER */
+footer {
+    padding: 15px;
+    text-align: center;
+    background: black;
+    font-size: 14px;
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================= */
+/* 💻 TABLET & DESKTOP */
+/* ========================= */
+
+@media (min-width: 768px) {
+
+    header {
+        padding: 20px 40px;
+        flex-wrap: nowrap;
+    }
+
+    .logo {
+        width: 120px;
+    }
+
+    nav a {
+        margin-left: 20px;
+        font-size: 16px;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .btn {
+        font-size: 15px;
+        padding: 12px 30px;
+    }
+
+    .cards {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .card {
+        width: 260px;
+    }
+
+    .services {
+        padding: 100px 20px;
+    }
+
+    .about {
+        padding: 100px 20px;
+    }
+
+    .cta {
+        padding: 80px 20px;
+    }
+
+    .contact {
+        padding: 80px 20px;
+    }
+
+    footer {
+        font-size: 16px;
+    }
+}
